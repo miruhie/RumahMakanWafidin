@@ -156,6 +156,34 @@ h2::after{content:"";display:block;width:44px;height:3px;border-radius:3px;backg
 @keyframes bird{from{transform:translate(-40px,150px)}to{transform:translate(440px,110px)}}
 .cv{animation:cvw 70s linear infinite}
 @keyframes cvw{from{transform:translateX(-100px)}to{transform:translateX(470px)}}
+.status{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-weight:700;font-size:.88rem;color:var(--ink);background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);margin:0 0 14px}
+.status i{width:9px;height:9px;border-radius:50%;background:#94a3b8}
+.status.open i{background:#22c55e;animation:dot 1.8s infinite}
+.status.closed i{background:#ef4444}
+@keyframes dot{0%{box-shadow:0 0 0 0 rgba(34,197,94,.6)}70%,100%{box-shadow:0 0 0 9px rgba(34,197,94,0)}}
+.shifts{display:grid;gap:10px;margin-bottom:16px}
+.shift{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 80%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.1);transition:transform .3s,border-color .3s}
+.shift:hover{transform:translateY(-3px)}
+.shift svg{width:42px;height:42px;flex:none;padding:9px;border-radius:13px;color:#fff}
+.s1 svg{background:linear-gradient(135deg,#f59e0b,#ef4444);animation:rs 3.5s ease-in-out infinite alternate}
+.s2 svg{background:linear-gradient(135deg,#6366f1,#0f766e);animation:sw 4s ease-in-out infinite alternate}
+@keyframes rs{to{transform:translateY(-4px)}}
+@keyframes sw{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+.shift div{flex:1;display:grid;line-height:1.3}
+.shift div span{font-size:.8rem;color:var(--mut)}
+.shift time{font-family:Georgia,serif;font-weight:700;font-size:1.05rem;white-space:nowrap}
+.shift.on{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 35%,transparent),0 8px 24px rgba(0,0,0,.1)}
+.bar{position:relative;height:12px;border-radius:12px;background:color-mix(in srgb,var(--line) 70%,transparent)}
+.bar i{position:absolute;top:0;bottom:0;border-radius:12px;transform-origin:left;transform:scaleX(0)}
+.bar .a1{left:25%;width:16.667%;background:linear-gradient(90deg,#f59e0b,#ef4444)}
+.bar .a2{left:45.833%;width:45.833%;background:linear-gradient(90deg,#6366f1,#0f766e)}
+.reveal.in .a1{animation:fill 1.1s .25s ease-out forwards}
+.reveal.in .a2{animation:fill 1.3s .7s ease-out forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+.bar b{position:absolute;top:-4px;width:4px;height:20px;margin-left:-2px;border-radius:2px;background:var(--ink);transition:left .5s}
+.ticks{display:flex;justify-content:space-between;font-size:.7rem;color:var(--mut);margin-top:6px}
+.note{font-size:.75rem;margin:.7rem 0 0}
+@media (prefers-reduced-motion:reduce){.bar i{transform:none}}
 </style>
 </head>
 <body>
@@ -168,7 +196,7 @@ h2::after{content:"";display:block;width:44px;height:3px;border-radius:3px;backg
   <p class="kicker">Cafe &amp; Resto</p>
   <h1><span>Rumah Makan</span> <span>Wafidin</span></h1>
   <p class="lead">Hidangan hangat untuk makan bersama. Mampir langsung, atau pesan lewat WhatsApp.</p>
-  <div class="chips"><span>Buka setiap hari</span><span>11.00–22.00</span></div>
+  <div class="chips"><span>Setiap hari</span><span>Sarapan 06.00–10.00</span><span>Buka 11.00–22.00</span></div>
   <div class="cta"><a class="big" href="https://wa.me/201500589907?text=Halo%20Rumah%20Makan%20Wafidin%2C%20saya%20mau%20tanya" target="_blank" rel="noopener">Chat WhatsApp</a><a class="big ghost" href="https://maps.app.goo.gl/vVD8xBbmYAJpuybR7?g_st=ac" target="_blank" rel="noopener">Lihat lokasi</a></div>
 </section>
 
@@ -219,15 +247,13 @@ h2::after{content:"";display:block;width:44px;height:3px;border-radius:3px;backg
 
 <section class="reveal">
   <h2>Jam buka</h2>
-  <ul class="hours" id="hours">
-    <li data-d="1"><span>Senin</span><span>11.00–22.00</span></li>
-    <li data-d="2"><span>Selasa</span><span>11.00–22.00</span></li>
-    <li data-d="3"><span>Rabu</span><span>11.00–22.00</span></li>
-    <li data-d="4"><span>Kamis</span><span>11.00–22.00</span></li>
-    <li data-d="5"><span>Jumat</span><span>11.00–22.00</span></li>
-    <li data-d="6"><span>Sabtu</span><span>11.00–22.00</span></li>
-    <li data-d="0"><span>Minggu</span><span>11.00–22.00</span></li>
-  </ul>
+  <p class="status" id="st" role="status"><i></i><span>Memeriksa jam buka…</span></p>
+  <div class="shifts">
+    <div class="shift s1" data-s="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 18a7 7 0 0114 0"/><path d="M2 18h20M12 4v3M4.5 8.5l2 2M19.5 8.5l-2 2"/></svg><div><b>Sarapan</b><span>Setiap hari</span></div><time>06.00–10.00</time></div>
+    <div class="shift s2" data-s="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg><div><b>Makan siang &amp; malam</b><span>Setiap hari</span></div><time>11.00–22.00</time></div>
+  </div>
+  <div class="tl" aria-hidden="true"><div class="bar"><i class="a1"></i><i class="a2"></i><b id="nowm"></b></div><div class="ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div>
+  <p class="note">Jam dalam waktu Kairo.</p>
 </section>
 <section class="reveal">
   <h2>Hubungi dan ikuti kami</h2>
@@ -269,6 +295,14 @@ btn.addEventListener('click',function(){if(on){stop();return}
 try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.connect(ac.destination)}ac.resume();mg.gain.cancelScheduledValues(ac.currentTime);mg.gain.setTargetAtTime(.6,ac.currentTime,.3);on=true;st=0;tick();tm=setInterval(tick,300);btn.classList.add('on');btn.setAttribute('aria-pressed','true');lb.textContent='Matikan musik'}catch(e){lb.textContent='Musik tidak didukung'}});
 document.addEventListener('visibilitychange',function(){if(document.hidden&&on)stop()})})();
 try{(function(){var g=document.getElementById('bl'),s=7,ns='http://www.w3.org/2000/svg';function r(){s=(s*9301+49297)%233280;return s/233280}for(var x=-10;x<410;x+=24)for(var y=-10;y<410;y+=24){if(r()<.28)continue;var e=document.createElementNS(ns,'rect');e.setAttribute('x',x+3);e.setAttribute('y',y+3);e.setAttribute('width',12+(r()*9|0));e.setAttribute('height',12+(r()*9|0));e.setAttribute('rx',2);e.setAttribute('class','m-b');g.appendChild(e)}})()}catch(e){}
+// Status buka atau tutup (waktu Kairo)
+(function(){function cairo(){var p=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),h=0,m=0;p.forEach(function(x){if(x.type==='hour')h=+x.value;if(x.type==='minute')m=+x.value});return h*60+m}
+function upd(){try{var t=cairo(),s=document.getElementById('st'),open=t>=360&&t<600?1:(t>=660&&t<1320?2:0);
+document.querySelectorAll('.shift').forEach(function(e){e.classList.toggle('on',+e.dataset.s===open)});
+s.className='status '+(open?'open':'closed');
+s.querySelector('span').textContent=open===1?'Buka sekarang · sarapan sampai 10.00':open===2?'Buka sekarang · sampai 22.00':(t<360?'Tutup · sarapan mulai 06.00':t<660?'Istirahat · buka lagi 11.00':'Tutup · sarapan besok mulai 06.00');
+document.getElementById('nowm').style.left=(t/14.4)+'%'}catch(e){}}
+upd();setInterval(upd,60000)})();
 </script>
 </body>
 </html>
